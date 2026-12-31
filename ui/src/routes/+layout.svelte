@@ -1,8 +1,8 @@
 <script lang="ts">
 	import "../app.css";
 	import type { Snippet } from "svelte";
-	import Button from "$lib/components/ui/button.svelte";
-	import { fetchVersion, type Build } from "$lib/api/version";
+	import Button from "#lib/components/ui/button.svelte";
+	import { fetchVersion, type Build } from "#lib/api/version.ts";
 
 	let { children }: { children: Snippet } = $props();
 
