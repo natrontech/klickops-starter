@@ -1,13 +1,13 @@
 <script lang="ts">
-	import Badge from "$lib/components/ui/badge.svelte";
-	import Button from "$lib/components/ui/button.svelte";
-	import Card from "$lib/components/ui/card.svelte";
-	import Input from "$lib/components/ui/input.svelte";
-	import { fetchHealth, type Health } from "$lib/api/health";
-	import { createNote, deleteNote, listNotes, type Note } from "$lib/api/notes";
-	import { deleteFile, fileUrl, listFiles, uploadFile, type FileInfo } from "$lib/api/files";
-	import { fetchVisits } from "$lib/api/visits";
-	import { formatBytes, formatDate } from "$lib/utils/format";
+	import Badge from "#lib/components/ui/badge.svelte";
+	import Button from "#lib/components/ui/button.svelte";
+	import Card from "#lib/components/ui/card.svelte";
+	import Input from "#lib/components/ui/input.svelte";
+	import { fetchHealth, type Health } from "#lib/api/health.ts";
+	import { createNote, deleteNote, listNotes, type Note } from "#lib/api/notes.ts";
+	import { deleteFile, fileUrl, listFiles, uploadFile, type FileInfo } from "#lib/api/files.ts";
+	import { fetchVisits } from "#lib/api/visits.ts";
+	import { formatBytes, formatDate } from "#lib/utils/format.ts";
 
 	let health = $state<Health | null>(null);
 	let notes = $state<Note[]>([]);
@@ -155,8 +155,10 @@
 								href={fileUrl(file.key)}
 								target="_blank"
 								rel="noreferrer"
-								class="truncate text-sm hover:underline">{file.key}</a
+								class="truncate text-sm hover:underline"
 							>
+								{file.key}
+							</a>
 							<p class="text-[11px] text-muted-foreground">
 								{formatBytes(file.size)} · {formatDate(file.lastModified)}
 							</p>
